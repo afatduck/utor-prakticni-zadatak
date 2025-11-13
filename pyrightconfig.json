@@ -1,0 +1,6 @@
+{
+    "venv": "venv",
+    "reportOptionalSubscript": false,
+    "reportOptionalMemberAccess": false,
+    "reportOptionalOperand": "none",
+}
