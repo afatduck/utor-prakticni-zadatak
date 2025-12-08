@@ -1,8 +1,3 @@
-
-❗ Ovaj readme je generiran iz notebooka sa ChatGPT-om, tu je čisto da ljepo izgleda, nisam ga pročito.
----
-
-
 # 🧊 Climate Dynamics PDF Parser
 
 **Autor**: Patrik Mandić  
@@ -75,20 +70,13 @@ Svi prikupljeni podaci serijaliziraju se u četiri formata:
 
 ---
 
-## 🧠 Ključni koncepti
+## ⚠️ Problemi sa rezultatima
 
-- **Web scraping** — automatizirano prikupljanje informacija s web stranica.  
-- **PDF parsiranje** — analiza složenog formata pomoću `pdfminer`.  
-- **Regularni izrazi (regex)** — identifikacija uzoraka u tekstu (npr. datumi, reference).  
-- **Tipizirani rječnici (TypedDict)** — osiguravaju konzistentnost podataka.  
-- **Multiprocessing** — iskorištava sve CPU jezgre za bržu obradu.  
-
+| Problem                                             | Opis                                                                                                                                                                                 |
+|----------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 2 PDF-a se ne parsiraju koretkno | Kao što je spomenuto u samome kodu postoje dvije iznimke PDF-a koji su se loše parsirali,sve riječi bi bile spojene u jednu. Pokušao sam koristiti posebne postavke za njih, ali čak i uz posebne postavke rezultat parsiranja ne bi bio kvalitetan, riječi bi se tada odvajale čak i kad nema razmaka.|
+| Neke reference nisu parsirane                                   | Nekih 15-ak dokumenata ima praznu listu za reference. Razlog tome je što se na nekim dokumentima tekst referenci lošije parsira zbog sitnijih slova, zbog toga regularni izrazi ne prepoznaju definiranu strukturu referenca.|
+| Redoslijed sdržaja | Zbog slika i grafova u tekstu, ponekad *pdfminer* krivo procijeni redoslijed paragrafa, pa sadržaj može imati krivi redoslijed na nekoliko mijesta. To je evidentno u dokumntima gdje je npr. podnaslov *3.4 ...* prvi pod naslovom *4 ...*. |
 ---
 
-## ⚠️ Napomena
-
-Neke PDF datoteke (dvije iznimke) nisu mogle biti ispravno parsirane zbog grešaka u formatiranju teksta unutar PDF-a.  
-Te su datoteke izostavljene iz obrade jer bi ručno ispravljanje bilo brže od dodatnog kodiranja iznimaka.
-
----
-
+*~ ChatGPT (generirano iz bilježnice)*
